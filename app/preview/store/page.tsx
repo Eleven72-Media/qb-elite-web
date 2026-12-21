@@ -11,24 +11,25 @@ import { Button } from "@/components/ui/button";
 export const metadata = {
   title: "Store | QB Elite",
   description:
-    "QB Elite jerseys, hoodies, hats, bags, and quarterback training resources.",
+    "QB Elite hoodies, t-shirts, hats, and backpacks.",
 };
 
 /**
- * /preview/store: products copied from qbelite.com/store on 2026-12-21.
- * Not connected to a cart yet, so each product opens its page on the
- * current qbelite.com store. Prices here are typed in by hand: update
- * them if they change there, or swap this list for a live product feed.
+ * /preview/store: gear from the QB Elite team store run by 1122 Apparel
+ * (Greg), copied 2026-12-21. Each item opens its page there for color, size,
+ * and checkout. Prices are typed in by hand: update them if that store
+ * changes, or if a new season's store gets a new address.
  */
-const STORE = "https://qbelite.com/product";
-const IMG = "https://qbelite.com/wp-content/uploads";
+const TEAM_STORE = "https://qbestore2026.itemorder.com/shop";
 
 type Product = {
   name: string;
-  /** Lowest price; `from` marks products whose price varies by option. */
   price: string;
-  from?: boolean;
-  slug: string;
+  was?: string;
+  colors: number;
+  /** Product number in the team store. */
+  id: string;
+  /** File name in /public/store. */
   image: string;
 };
 
@@ -36,157 +37,129 @@ type Category = { id: string; title: string; products: Product[] };
 
 const CATEGORIES: Category[] = [
   {
-    id: "apparel",
-    title: "Apparel",
+    id: "hoodies",
+    title: "Hoodies",
     products: [
       {
-        name: "Garment-Dyed Hoodie",
-        price: "$52.00",
-        from: true,
-        slug: "unisex-qb-elite-garment-dyed-hoodie",
-        image:
-          "unisex-garment-dyed-hooded-sweatshirt-i-comfort-colors-1567-true-navy-front-69733da69a666-600x600.jpg",
+        name: "Charge Performance Hoodie, Navy",
+        price: "$57",
+        was: "$68",
+        colors: 1,
+        id: "59806898",
+        image: "charge-hoodie-navy",
       },
       {
-        name: "QB Elite Sports Jersey",
-        price: "$22.00",
-        from: true,
-        slug: "unisex-qbelite-sports-jersey",
-        image: "unisex-sports-jersey-black-front-69733bb712fe8-600x600.jpg",
+        name: "Charge Performance Hoodie, Red",
+        price: "$57",
+        was: "$68",
+        colors: 1,
+        id: "64001340",
+        image: "charge-hoodie-red",
       },
       {
-        name: "Boxy Football Jersey",
-        price: "$52.00",
-        from: true,
-        slug: "boxy-football-jersey",
-        image:
-          "all-over-print-boxy-football-jersey-white-front-697344c0639aa-600x600.jpg",
+        name: "Charge Short Sleeve Hoodie",
+        price: "$57",
+        was: "$64",
+        colors: 1,
+        id: "59806878",
+        image: "charge-short-sleeve-hoodie",
       },
       {
-        name: "Premium Pique Polo",
-        price: "$23.34",
-        from: true,
-        slug: "premium-pique-polo-shirt",
-        image:
-          "unisex-premium-pique-polo-shirt-black-front-69734015a7ddb-600x600.jpg",
+        name: "Perfect Tri Fleece Hoodie",
+        price: "$40",
+        was: "$49",
+        colors: 5,
+        id: "63959952",
+        image: "perfect-tri-hoodie",
       },
       {
-        name: "Men's Fleece Shorts",
-        price: "$33.74",
-        from: true,
-        slug: "mens-fleece-shorts",
-        image: "mens-fleece-shorts-heather-grey-front-69734015c227d-600x600.jpg",
+        name: "Essential Fleece Hoodie",
+        price: "$40",
+        was: "$45",
+        colors: 7,
+        id: "63927199",
+        image: "fleece-hoodie",
       },
     ],
   },
   {
-    id: "hats",
-    title: "Hats",
+    id: "t-shirts",
+    title: "T-Shirts",
     products: [
       {
-        name: "Dad Hat",
-        price: "$19.50",
-        slug: "dad-hat",
-        image: "classic-dad-hat-black-front-697340158d290-600x600.jpg",
+        name: "Nike Legend Tee",
+        price: "$36",
+        was: "$48",
+        colors: 10,
+        id: "63915735",
+        image: "nike-tee",
       },
       {
-        name: "Trucker Cap",
-        price: "$23.26",
-        slug: "trucker-cap",
-        image: "snapback-trucker-cap-black-front-6973401a282d1-600x600.jpg",
+        name: "Hooded Tee, QBE Logo",
+        price: "$40",
+        was: "$47",
+        colors: 2,
+        id: "63960688",
+        image: "hooded-tee-ball",
       },
       {
-        name: "Organic Bucket Hat",
-        price: "$26.98",
-        slug: "organic-bucket-hat",
-        image: "organic-bucket-hat-bio-white-front-69734015e5a0b-600x600.jpg",
+        name: "Hooded Tee, QB Elite Laces",
+        price: "$40",
+        was: "$47",
+        colors: 2,
+        id: "63960817",
+        image: "hooded-tee-laces",
+      },
+      {
+        name: "Performance Long Sleeve Tee",
+        price: "$22",
+        colors: 5,
+        id: "59806899",
+        image: "long-sleeve-tee",
+      },
+      {
+        name: "Fine Jersey Tee",
+        price: "$18",
+        was: "$22",
+        colors: 5,
+        id: "63960132",
+        image: "jersey-tee",
       },
     ],
   },
   {
-    id: "bags",
-    title: "Bags",
+    id: "headwear",
+    title: "Headwear",
     products: [
       {
-        name: "Under Armour Backpack",
-        price: "$79.50",
-        slug: "under-armour-backpack",
-        image: "under-armour-backpack-black-front-6973401a89a9b-600x600.jpg",
+        name: "New Era Perforated Snapback",
+        price: "$34",
+        was: "$44",
+        colors: 4,
+        id: "63924682",
+        image: "new-era-snapback",
       },
       {
-        name: "Gym Bag",
-        price: "$66.29",
-        slug: "all-over-print-gym-bag",
-        image: "all-over-print-gym-bag-white-front-69734016be7d6-600x600.jpg",
-      },
-      {
-        name: "Drawstring Bag",
-        price: "$19.83",
-        slug: "drawstring-bag",
-        image:
-          "all-over-print-drawstring-bag-white-front-697340160c075-600x600.jpg",
+        name: "Richardson Pro Twill Snapback",
+        price: "$27",
+        was: "$30",
+        colors: 11,
+        id: "63924734",
+        image: "richardson-snapback",
       },
     ],
   },
   {
-    id: "extras",
-    title: "Bottles & More",
+    id: "accessories",
+    title: "Accessories",
     products: [
       {
-        name: "Water Bottle",
-        price: "$28.50",
-        slug: "stainless-steel-water-bottle",
-        image:
-          "stainless-steel-water-bottle-white-17-oz-front-697348d0706d3-600x600.jpg",
-      },
-      {
-        name: "Straw Lid Water Bottle",
-        price: "$27.78",
-        slug: "stainless-steel-water-bottle-with-a-straw-lid",
-        image:
-          "stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-697340163dd5e-600x600.jpg",
-      },
-      {
-        name: "Enamel Mug",
-        price: "$16.15",
-        slug: "enamel-mug",
-        image: "enamel-mug-white-12-oz-right-6973e6e0d2aee-600x600.jpg",
-      },
-      {
-        name: "Spiral Notebook",
-        price: "$15.85",
-        slug: "spiral-notebook",
-        image: "spiral-notebook-dotted-front-69734016218be-600x600.jpg",
-      },
-    ],
-  },
-  {
-    id: "training",
-    title: "Training",
-    products: [
-      {
-        name: "Film Review With Coach Smith",
-        price: "$100.00",
-        slug: "quarterback-film-review",
-        image: "film_review-796201_orig-300x300.jpg",
-      },
-      {
-        name: "Weight Room Tips: 6 Videos",
-        price: "$24.99",
-        slug: "weight-room-tips-and-warnings-for-quarterback-6-video-package-download",
-        image: "video_download-s558576818775052810_p8_i1_w500-300x300.jpg",
-      },
-      {
-        name: "Quarterback Drop Back eBook",
-        price: "$19.95",
-        slug: "how-to-execute-a-quarterback-drop-back",
-        image: "ebook-featured_image-300x300.jpg",
-      },
-      {
-        name: "Perfect Spiral eBook",
-        price: "$19.95",
-        slug: "how-to-throw-a-perfect-spiral-ebook",
-        image: "product-ebook-perfect_spiral.jpg",
+        name: "Under Armour Hustle Backpack",
+        price: "$80",
+        was: "$92",
+        colors: 4,
+        id: "63927225",
+        image: "ua-backpack",
       },
     ],
   },
@@ -216,8 +189,8 @@ function Hero() {
           Gear <span className="text-primary">Up.</span>
         </h1>
         <p className="mt-6 max-w-[560px] text-base leading-relaxed text-white/80 md:text-lg">
-          Jerseys, hoodies, hats, and bags, plus film review and training
-          resources for quarterbacks.
+          Hoodies, tees, hats, and backpacks to wear to training, to camp, and
+          on game day.
         </p>
       </div>
       <DashedDivider position="bottom" tone="light" />
@@ -260,7 +233,7 @@ function Shop() {
               </h3>
               <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
                 {c.products.map((p) => (
-                  <ProductCard key={p.slug} product={p} />
+                  <ProductCard key={p.id} product={p} />
                 ))}
               </div>
             </div>
@@ -274,27 +247,34 @@ function Shop() {
 function ProductCard({ product }: { product: Product }) {
   return (
     <a
-      href={`${STORE}/${product.slug}/`}
+      href={`${TEAM_STORE}/product/${product.id}/`}
       target="_blank"
       rel="noopener noreferrer"
       className="group flex flex-col"
     >
       <div className="relative aspect-square w-full overflow-hidden border border-brand-navy/12 bg-white transition-colors group-hover:border-primary/60">
         <Image
-          src={`${IMG}/${product.image}`}
+          src={`/store/${product.image}.webp`}
           alt={product.name}
           fill
           sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"
-          className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
       <h4 className="mt-4 text-[15px] font-bold leading-snug text-brand-navy md:text-base">
         {product.name}
       </h4>
-      <p className="mt-1 text-[15px] text-foreground/75">
-        {product.from && "From "}
+      <p className="mt-1 text-[15px] font-semibold text-foreground/85">
         {product.price}
+        {product.was && (
+          <s className="ml-2 font-normal text-foreground/60">{product.was}</s>
+        )}
       </p>
+      {product.colors > 1 && (
+        <p className="mt-1 text-[14px] text-foreground/70">
+          {product.colors} colors
+        </p>
+      )}
       <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-primary">
         Shop
         <ArrowUpRight className="h-4 w-4" />

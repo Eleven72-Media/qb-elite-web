@@ -265,10 +265,10 @@ function UpcomingCamps() {
           eyebrow="Upcoming Camps"
           title={
             <>
-              Pick Your <span className="text-primary">Date.</span>
+              Choose Your <span className="text-primary">Camp.</span>
             </>
           }
-          subhead="For quarterbacks, receivers, running backs, and linemen. Pick your date, then your session and position."
+          subhead="For quarterbacks, receivers, running backs, and linemen. Choose your camp, then your session and position."
         />
 
         {camps.length === 0 ? (
@@ -289,7 +289,7 @@ function UpcomingCamps() {
               <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-foreground/75">
                 Camps are indoors, so wear athletic shoes and leave the cleats
                 at home. Bring your own water. Quarterbacks, bring your own
-                football, and bring a receiver or lineman to sign up with you if
+                football, and get a receiver or lineman to sign up with you if
                 you can.
               </p>
             </div>
@@ -419,7 +419,7 @@ const WHY_CAMP = [
     icon: CalendarDays,
     title: "Multiple Camps A Year",
     description:
-      "Come to one, or keep coming back and build on what you learned last time.",
+      "Keep coming back to build on what you learned last time.",
   },
 ] as const;
 
@@ -478,7 +478,7 @@ function FinalCta() {
           </p>
           <h2 className="mt-3 font-display text-[40px] uppercase leading-[1.02] tracking-tight text-white md:text-[64px]">
             Bring QB Elite{" "}
-            <span className="text-primary">To Your Town.</span>
+            <span className="text-primary">To You.</span>
           </h2>
           <p className="mt-5 max-w-[520px] text-base leading-relaxed text-white/75 md:text-lg">
             We add new camp dates and host cities every season. If your

@@ -40,13 +40,6 @@ const nextConfig = {
         protocol: "https",
         hostname: "i.ytimg.com",
       },
-      // Product photos on the current WooCommerce store. Copy these into
-      // the new storefront before qbelite.com is switched over.
-      {
-        protocol: "https",
-        hostname: "qbelite.com",
-        pathname: "/wp-content/uploads/**",
-      },
       // vumbnail.com — free Vimeo thumbnail proxy (no oEmbed needed).
       {
         protocol: "https",
