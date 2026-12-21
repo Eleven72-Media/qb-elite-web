@@ -924,7 +924,7 @@ function ContactSection() {
       className="relative overflow-hidden bg-brand-navyDeep px-5 py-24 md:px-10 md:py-32"
     >
 
-      <div className="relative mx-auto grid w-full max-w-[1320px] gap-14 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-20">
+      <div className="relative mx-auto grid w-full max-w-[1320px] gap-14 xl:grid-cols-[1.2fr_1fr] xl:items-center xl:gap-20">
         <div>
           <SectionHeader
             number="05"
