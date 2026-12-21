@@ -557,8 +557,8 @@ function PhilosophyBlock() {
       </div>
 
       {/* The mental side: two phrases QBs hear all the time. */}
-      <div className="mt-14 flex flex-col gap-5 bg-primary px-7 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:px-12 md:py-12">
-        <p className="font-display text-[44px] uppercase leading-[0.95] tracking-tight text-white md:shrink-0 md:text-[56px] lg:text-[76px]">
+      <div className="mt-14 flex flex-col gap-5 bg-primary px-7 py-10 md:px-12 md:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <p className="font-display text-[44px] uppercase leading-[0.95] tracking-tight text-white md:text-[56px] lg:shrink-0 lg:text-[76px]">
           Play The Next Play.
         </p>
         <p className="max-w-[380px] text-base leading-relaxed text-white md:text-lg">
