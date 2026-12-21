@@ -215,7 +215,7 @@ const PILLARS = [
     eyebrow: "In-Person",
     title: "Camps",
     description:
-      "Multi-day intensives across Utah and the Mountain West. Mechanics, footwork, film, and competition in a small-group setting.",
+      "Lots of reps and elite coaching. Our camps focus on the mechanics and fundamentals quarterbacks need to become elite.",
     cta: "Schedule / Upcoming Camps",
     href: "/preview/camps",
     icon: CalendarDays,

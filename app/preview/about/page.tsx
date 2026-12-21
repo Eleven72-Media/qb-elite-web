@@ -536,7 +536,7 @@ function FinalCta() {
             <span className="text-primary">Become Elite?</span>
           </h2>
           <p className="mt-5 max-w-[520px] text-base leading-relaxed text-white/75 md:text-lg">
-            Three paths in: weekly Academy training, a one-day camp, or
+            Three paths in: weekly Academy training, a QB Elite camp, or
             our training videos. Pick what fits and get to work.
           </p>
         </div>

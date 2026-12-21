@@ -2,15 +2,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
+  ClipboardCheck,
   Clock,
   Flame,
   MapPin,
-  ShieldCheck,
+  Repeat,
+  TrendingUp,
   Trophy,
   Users,
 } from "lucide-react";
 import Link from "next/link";
 
+import { FootballIcon } from "@/components/marketing/football-icon";
 import {
   DashedDivider,
   SectionHeader,
@@ -20,7 +23,7 @@ import { Button } from "@/components/ui/button";
 export const metadata = {
   title: "Camps — Upcoming QB Elite Camps | QB Elite",
   description:
-    "QB Elite hosts skills camps across Utah and the Mountain West. Multiple camps per weekend — pick the closest to you and secure your spot.",
+    "Quarterback camps built on mechanics, fundamentals, and lots of reps with elite coaching. QB Elite runs multiple camps every year across Utah and the Mountain West.",
 };
 
 /**
@@ -64,9 +67,8 @@ function Hero() {
           <span className="text-primary">QBs Get Reps.</span>
         </h1>
         <p className="mt-7 max-w-[640px] text-base leading-relaxed text-white/80 md:text-lg">
-          One-day skills camps across Utah and the Mountain West.
-          Mechanics, footwork, and competition in a small-group setting
-          led by the QB Elite staff.
+          Lots of reps. Elite coaching. Our camps teach quarterbacks the
+          mechanics and fundamentals they need to become elite.
         </p>
         <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <Link href="#schedule">
@@ -98,22 +100,28 @@ function Hero() {
 
 const STRUCTURE = [
   {
-    icon: Clock,
-    title: "One-Day Format",
+    icon: FootballIcon,
+    title: "Mechanics First",
     description:
-      "Camps run 4–6 hours on a Saturday. Show up Friday night ready, walk away Sunday a better quarterback.",
+      "Footwork, base, and throwing motion. We teach the fundamentals that every good throw is built on.",
+  },
+  {
+    icon: Repeat,
+    title: "Lots Of Reps",
+    description:
+      "This isn't a camp where kids stand around. Come ready to move, throw, and work.",
   },
   {
     icon: Users,
-    title: "Small-Group Coaching",
+    title: "Coached At Your Level",
     description:
-      "Capped attendance per session so every QB gets reps with a coach watching every throw.",
+      "Our coaches work with different ages and experience levels, and they teach it so every QB understands it.",
   },
   {
-    icon: Trophy,
-    title: "Mechanics + Competition",
+    icon: ClipboardCheck,
+    title: "Take It To Practice",
     description:
-      "Morning teaching block on mechanics and footwork. Afternoon competition reps so the work transfers.",
+      "Every QB leaves with something to work on and take back to their own practice.",
   },
 ] as const;
 
@@ -127,23 +135,26 @@ function CampStructure() {
         <SectionHeader
           surface="light"
           number="01"
-          eyebrow="Camp Structure"
+          eyebrow="At Camp"
           title={
             <>
               What To <span className="text-primary">Expect.</span>
             </>
           }
-          subhead="Every QB Elite camp is built around the same proven structure — teaching block in the morning, competition reps in the afternoon, walk-out cues you can take to practice on Monday."
+          subhead="Our camps are about mechanics and fundamentals. We focus on what quarterbacks really need to learn to become elite."
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {STRUCTURE.map((s) => (
             <article
               key={s.title}
               className="flex flex-col border border-brand-navy/12 bg-white p-7 shadow-[0_4px_20px_rgba(0,41,71,0.05)]"
             >
               <div className="flex h-12 w-12 items-center justify-center bg-primary text-white">
-                <s.icon className="h-6 w-6" strokeWidth={1.75} />
+                <s.icon
+                  className={s.icon === FootballIcon ? "h-8 w-8" : "h-6 w-6"}
+                  strokeWidth={1.75}
+                />
               </div>
               <h3 className="mt-6 font-display text-[26px] uppercase leading-tight tracking-tight text-brand-navy">
                 {s.title}
@@ -330,7 +341,7 @@ function UpcomingCamps() {
               Pick Your <span className="text-primary">Date.</span>
             </>
           }
-          subhead="Multiple camps every weekend — pick the closest one and secure your spot. Spots fill fastest 2–3 weeks out from the date."
+          subhead="We run multiple camps every year. Find the one that works for you and secure your spot."
         />
 
         <div className="mt-14 space-y-12">
@@ -456,21 +467,21 @@ function CampMeta({
 const WHY_CAMP = [
   {
     icon: Trophy,
-    title: "QB Elite Coaching",
+    title: "Elite Coaching",
     description:
-      "Same coaches who run 1:1 training and the Academy programs. Not contractors, not random local trainers.",
+      "You'll work with QB Elite coaches who know the position and know how to teach it.",
   },
   {
-    icon: ShieldCheck,
-    title: "Small-Group Cap",
+    icon: TrendingUp,
+    title: "Built To Develop You",
     description:
-      "Attendance is capped so you actually get reps with eyes on every throw. No 100-kid free-for-alls.",
+      "The goal isn't a highlight. It's better feet, a better throw, and a better quarterback.",
   },
   {
-    icon: Flame,
-    title: "Walk-Out Cues",
+    icon: CalendarDays,
+    title: "Multiple Camps A Year",
     description:
-      "Leave with three things you can take to practice on Monday. Real, specific, position-coach-level cues.",
+      "Come to one, or keep coming back and build on what you learned last time.",
   },
 ] as const;
 
@@ -487,7 +498,7 @@ function WhyCamp() {
               Better Reps. <span className="text-primary">Better Coaches.</span>
             </>
           }
-          subhead="One-day camps are everywhere. The difference at QB Elite is who's coaching them and how many kids are in the group."
+          subhead="Some camps are there to showcase you to college coaches or send you home with a highlight tape. Ours are here to make you a better quarterback."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
