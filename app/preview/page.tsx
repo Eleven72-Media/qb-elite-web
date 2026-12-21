@@ -204,7 +204,7 @@ const PILLARS = [
     eyebrow: "In-Person",
     title: "Camps",
     description:
-      "Lots of reps and elite coaching. Our camps focus on the mechanics and fundamentals quarterbacks need to become elite.",
+      "Continuous reps and elite coaching. Our camps focus on the mechanics and fundamentals quarterbacks need to become elite.",
     cta: "Schedule / Upcoming Camps",
     href: "/preview/camps",
     icon: CalendarDays,

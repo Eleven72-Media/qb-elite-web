@@ -27,7 +27,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: "Camps — Upcoming QB Elite Camps | QB Elite",
   description:
-    "Quarterback camps built on mechanics, fundamentals, and lots of reps with elite coaching. QB Elite runs multiple camps every year across Utah and the Mountain West.",
+    "Quarterback camps built on mechanics, fundamentals, and continuous reps with elite coaching. QB Elite runs multiple camps every year across Utah and the Mountain West.",
 };
 
 /**
@@ -71,7 +71,7 @@ function Hero() {
           <span className="text-primary">Learn &amp; Compete.</span>
         </h1>
         <p className="mt-7 max-w-[640px] text-base leading-relaxed text-white/80 md:text-lg">
-          Lots of reps. Elite coaching. Our camps teach quarterbacks the
+          Continuous reps. Elite coaching. Our camps teach quarterbacks the
           mechanics and fundamentals they need to become elite.
         </p>
         <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -111,7 +111,7 @@ const STRUCTURE = [
   },
   {
     icon: Repeat,
-    title: "Lots Of Reps",
+    title: "Continuous Reps",
     description:
       "This isn't a camp where kids stand around. Come ready to move, throw, and work.",
   },
