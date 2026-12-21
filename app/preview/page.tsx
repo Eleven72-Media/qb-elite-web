@@ -626,7 +626,7 @@ const STATS = [
   { value: "20+", label: "Years Creating Elite QBs" },
   // Keep these two in sync with PEDIGREE_COLLEGES / PEDIGREE_PROS below.
   { value: "17", label: "Alumni Colleges" },
-  { value: "20", label: "Coach + Alumni Pro Teams" },
+  { value: "21", label: "Coach + Alumni Pro Teams" },
 ];
 
 function ByTheNumbers() {
@@ -679,7 +679,13 @@ function ByTheNumbers() {
  * backgrounds are actually a faint off-white fill (Pngwing-style
  * downloads, etc.) — multiply can't clamp those out, darken can.
  */
-type PedigreeOrg = { name: string; logo?: string; darken?: boolean };
+type PedigreeOrg = {
+  name: string;
+  logo?: string;
+  darken?: boolean;
+  /** Truly transparent file: skip blending so its whites stay white. */
+  transparent?: boolean;
+};
 
 /**
  * Colleges = every school in Justin's alumni list (2026-06-08),
@@ -692,7 +698,11 @@ type PedigreeOrg = { name: string; logo?: string; darken?: boolean };
  * Alouettes for Ben Cahoon's 15-yr CFL career.
  */
 const PEDIGREE_COLLEGES: PedigreeOrg[] = [
-  { name: "Adams State", logo: "/logos/adams-state-logo-word.png" },
+  {
+    name: "Adams State",
+    logo: "/logos/adams-state-bear-paw.webp",
+    transparent: true,
+  },
   { name: "Boise State", logo: "/logos/Boise_State_University.jpg" },
   { name: "BYU", logo: "/logos/BYU_Stretch_Y_Logo.png" },
   { name: "Hawaii", logo: "/logos/hawaii.svg" },
@@ -753,6 +763,11 @@ const PEDIGREE_PROS: PedigreeOrg[] = [
     name: "Rams",
     logo: "/logos/los-angeles-rams-logo-primary-2026-594120282026.png",
   },
+  {
+    name: "Ottawa Redblacks",
+    logo: "/logos/ottawa-redblacks.webp",
+    transparent: true,
+  },
   { name: "Saints", logo: "/logos/New_Orleans_Saints_logo.svg.png" },
   { name: "Seahawks", logo: "/logos/Seattle_Seahawks_logo.svg.png" },
   { name: "Vikings", logo: "/logos/Minnesota_Vikings_logo.svg.png" },
@@ -810,7 +825,11 @@ function PedigreeRow({
                    is the stronger option for PNGs with a faint
                    off-white fill that multiply alone can't clamp. */
                 className={`h-12 w-auto object-contain opacity-90 transition-opacity duration-200 group-hover:opacity-100 ${
-                  org.darken ? "mix-blend-darken" : "mix-blend-multiply"
+                  org.transparent
+                    ? ""
+                    : org.darken
+                      ? "mix-blend-darken"
+                      : "mix-blend-multiply"
                 }`}
               />
             ) : (

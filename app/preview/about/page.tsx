@@ -334,6 +334,8 @@ const ALUMNI_PROS = [
   "Browns",
   "Cardinals",
   "Commanders",
+  "Dolphins",
+  "Dresden Monarchs",
   "Eagles",
   "Falcons",
   "49ers",
@@ -344,6 +346,7 @@ const ALUMNI_PROS = [
   "Packers",
   "Raiders",
   "Rams",
+  "Redblacks",
   "Saints",
   "Seahawks",
   "Vikings",
@@ -404,7 +407,7 @@ function Alumni() {
               </p>
             </div>
             <p className="text-[14px] leading-relaxed text-foreground/70">
-              {ALUMNI_PROS.length} pro franchises across the NFL and CFL where
+              {ALUMNI_PROS.length} pro teams across the NFL, CFL, and Europe where
               alumni and QB Elite coaches have played.
             </p>
           </div>
