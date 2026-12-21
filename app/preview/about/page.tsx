@@ -157,7 +157,7 @@ const COACHING_STAFF: Coach[] = [
   },
   {
     name: "Justin Miller",
-    role: "QB Elite Coach",
+    role: "QB Elite Coach · Former D1 & Pro QB",
     photo: "/coaches/justin_miller.png",
   },
 ];
