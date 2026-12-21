@@ -163,10 +163,10 @@ function ProgramsSection() {
           eyebrow="Training Programs"
           title={
             <>
-              Train <span className="text-primary">Your Way.</span>
+              Pick Your <span className="text-primary">Game Plan.</span>
             </>
           }
-          subhead="Train one session at a time, or pick a program and build on it every week."
+          subhead="We'll handle the coaching. You choose how to start: one session at a time, 6 weeks, or 10+ weeks."
         />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
