@@ -1,4 +1,7 @@
+import type { ComponentType } from "react";
+
 import { PhotoBackdrop } from "@/components/marketing/photo-backdrop";
+import { XIcon } from "@/components/marketing/x-icon";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -947,22 +950,22 @@ function ContactSection() {
 /* ───────────────────────────── 06 SOCIAL ───────────────────────────── */
 
 /**
- * Confirm handles / URLs with Justin. Footer keeps a smaller social-icon
+ * Handles confirmed by McKenzie, Dec 2026. Footer keeps a smaller social-icon
  * row for redundancy; this section is the explicit "follow us" CTA.
  */
 type SocialPlatform = {
   name: string;
   handle: string;
   href: string;
-  icon: typeof Instagram;
+  icon: ComponentType<{ className?: string; strokeWidth?: number | string }>;
   blurb: string;
 };
 
 const SOCIALS: SocialPlatform[] = [
   {
     name: "Instagram",
-    handle: "@qbelite",
-    href: "https://www.instagram.com/qbelite/",
+    handle: "@qb_elite",
+    href: "https://www.instagram.com/qb_elite/",
     icon: Instagram,
     blurb: "Camp footage, athlete signing days, training cues.",
   },
@@ -975,10 +978,17 @@ const SOCIALS: SocialPlatform[] = [
   },
   {
     name: "Facebook",
-    handle: "QB Elite",
-    href: "https://www.facebook.com/qbelite",
+    handle: "Quarterback Elite - QBE",
+    href: "https://www.facebook.com/Quarterback-Elite-QBE-479004302112426/",
     icon: Facebook,
     blurb: "Event announcements and community updates.",
+  },
+  {
+    name: "X",
+    handle: "@QBElite",
+    href: "https://x.com/qbelite",
+    icon: XIcon,
+    blurb: "Quick updates and news from QB Elite.",
   },
 ];
 
@@ -1011,7 +1021,7 @@ function SocialFollowSection() {
           subhead="Camp footage, signing-day moments, and coaching cues drop on our feeds every week."
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {SOCIALS.map((s) => (
             <SocialCard key={s.name} platform={s} />
           ))}

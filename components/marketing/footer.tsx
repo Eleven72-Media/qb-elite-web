@@ -1,7 +1,9 @@
 import { Facebook, Instagram, Youtube } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentType } from "react";
 
+import { XIcon } from "@/components/marketing/x-icon";
 import { Button } from "@/components/ui/button";
 
 export function Footer() {
@@ -28,9 +30,10 @@ export function Footer() {
             football IQ, and leadership.
           </p>
           <div className="mt-7 flex items-center gap-2">
-            <SocialIcon icon={Instagram} href="https://www.instagram.com/qbelite/" label="Instagram" />
+            <SocialIcon icon={Instagram} href="https://www.instagram.com/qb_elite/" label="Instagram" />
             <SocialIcon icon={Youtube} href="https://www.youtube.com/@qbelite" label="YouTube" />
-            <SocialIcon icon={Facebook} href="https://www.facebook.com/qbelite" label="Facebook" />
+            <SocialIcon icon={Facebook} href="https://www.facebook.com/Quarterback-Elite-QBE-479004302112426/" label="Facebook" />
+            <SocialIcon icon={XIcon} href="https://x.com/qbelite" label="X" />
           </div>
         </div>
 
@@ -129,7 +132,7 @@ function SocialIcon({
   href,
   label,
 }: {
-  icon: typeof Instagram;
+  icon: ComponentType<{ className?: string; strokeWidth?: number | string }>;
   href: string;
   label: string;
 }) {
