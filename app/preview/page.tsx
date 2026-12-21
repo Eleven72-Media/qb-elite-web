@@ -1,3 +1,4 @@
+import { PhotoBackdrop } from "@/components/marketing/photo-backdrop";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -69,31 +70,17 @@ function Hero() {
       id="top"
       className="relative isolate flex min-h-[760px] w-full items-end overflow-hidden bg-brand-navy md:min-h-[860px] lg:min-h-[920px]"
     >
-      {/* Backdrop — full-bleed camp photo, desaturated and pushed back
-          with a navy gradient so the foreground type stays legible.
-          Swap to a looping <video> when the drone-zoom intro is cut. */}
-      <Image
-        src="/QBE_Gilbert002.jpg"
-        alt=""
-        fill
+      <PhotoBackdrop
+        src="/photos/camp-huddle.webp"
+        position="object-[62%_center] md:object-center"
         priority
-        sizes="100vw"
-        className="object-cover object-center grayscale"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/75 to-brand-navy/40"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/85 via-brand-navy/40 to-transparent"
       />
 
-<div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-20 pt-40 md:px-10 md:pb-28 md:pt-48">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-20 pt-40 md:px-10 md:pb-28 md:pt-48">
         <div className="flex flex-col">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-primary" />
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-white">
               Quarterback Training
             </span>
           </div>

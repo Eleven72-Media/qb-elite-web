@@ -1,3 +1,4 @@
+import { PhotoBackdrop } from "@/components/marketing/photo-backdrop";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -48,10 +49,15 @@ export default function QbAcademyPage() {
 function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] w-full items-end overflow-hidden bg-brand-navy md:min-h-[640px]">
+      <PhotoBackdrop
+        src="/photos/coach-instruction.webp"
+        position="object-[60%_center] md:object-[center_12%]"
+        priority
+      />
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-16 pt-40 md:px-10 md:pb-24 md:pt-48">
         <div className="flex items-center gap-3">
           <span className="h-px w-10 bg-primary" />
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary">
+          <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-white">
             Quarterback Training
           </span>
         </div>

@@ -1,3 +1,4 @@
+import { PhotoBackdrop } from "@/components/marketing/photo-backdrop";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -50,10 +51,15 @@ export default function CampsPage() {
 function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] w-full items-end overflow-hidden bg-brand-navy md:min-h-[640px]">
+      <PhotoBackdrop
+        src="/photos/camp-coaching-line.webp"
+        position="object-center"
+        priority
+      />
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-16 pt-40 md:px-10 md:pb-24 md:pt-48">
         <div className="flex items-center gap-3">
           <span className="h-px w-10 bg-primary" />
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary">
+          <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-white">
             QB Elite Camps
           </span>
         </div>
@@ -467,13 +473,14 @@ function WhyCamp() {
 function FinalCta() {
   return (
     <section className="relative overflow-hidden bg-brand-navyDeep px-5 py-24 md:px-10 md:py-32">
+      <PhotoBackdrop src="/photos/summer-camp-huddle.webp" position="object-[center_35%]" />
       <div
         aria-hidden
         className="pointer-events-none absolute -left-32 top-1/4 h-[420px] w-[420px] rounded-full bg-primary/20 blur-[140px]"
       />
       <div className="relative mx-auto flex w-full max-w-[1100px] flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-white">
             Don&rsquo;t See A Camp Near You?
           </p>
           <h2 className="mt-3 font-display text-[40px] uppercase leading-[1.02] tracking-tight text-white md:text-[64px]">
