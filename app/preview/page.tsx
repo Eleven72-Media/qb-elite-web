@@ -222,11 +222,11 @@ const PILLARS = [
   },
   {
     id: "training",
-    eyebrow: "Bulk-Week Programs",
+    eyebrow: "In-Person Training",
     title: "QB Academy",
     description:
-      "5-week, 10-week, and extended prepaid training blocks with QB Elite coaches. Paired by zip code so you're working with the right coach for your region.",
-    cta: "Start Your Block",
+      "Train with a QB Elite coach near you. Go one session at a time, or join a 6-week or 10+ week program.",
+    cta: "See Training Programs",
     href: "/preview/qb-academy",
     icon: Dumbbell,
   },

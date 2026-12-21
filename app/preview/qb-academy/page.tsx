@@ -4,32 +4,32 @@ import {
   BookOpen,
   Brain,
   Check,
-  Dumbbell,
   MapPin,
   Mic,
-  Trophy,
 } from "lucide-react";
 import Link from "next/link";
 
+import { FootballIcon } from "@/components/marketing/football-icon";
 import {
   DashedDivider,
   SectionHeader,
 } from "@/components/marketing/section-header";
 import { Button } from "@/components/ui/button";
 
+import { ContactForm } from "../contact-form";
+
 export const metadata = {
-  title: "QB Academy — Bulk-Week Training | QB Elite",
+  title: "QB Academy | QB Elite",
   description:
-    "Prepaid 5-week, 10-week, and extended training blocks with QB Elite coaches. Mechanics, film study, football IQ, and leadership — paired with the right coach for your region.",
+    "In-person quarterback training with QB Elite coaches. Train one session at a time, or join a 6-week or 10+ week program with the right coach for your area.",
 };
 
 /**
  * /preview/qb-academy — the QB Academy tab (training).
  *
- * Per Justin's brief: this is where we push the bulk-week prepaid
- * programs (5wk, 10wk, +). Page mirrors the flow chart's "QB Training
- * Tab" branch — hero → programs → find-your-coach (regional split)
- * → why QB Elite (four development pillars) → CTA.
+ * Leads with the Academy itself, then the training programs (one
+ * session at a time, 6-week, 10+ weeks) → find-your-coach (regional
+ * split) → why QB Elite → schedule form. Reworked Dec 2026.
  */
 export default function QbAcademyPage() {
   return (
@@ -38,7 +38,7 @@ export default function QbAcademyPage() {
       <ProgramsSection />
       <FindYourCoach />
       <WhyDifferent />
-      <FinalCta />
+      <ScheduleSection />
     </main>
   );
 }
@@ -52,18 +52,16 @@ function Hero() {
         <div className="flex items-center gap-3">
           <span className="h-px w-10 bg-primary" />
           <span className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary">
-            QB Academy · Training
+            Quarterback Training
           </span>
         </div>
         <h1 className="mt-6 font-display text-[56px] uppercase leading-[0.92] tracking-tight text-white md:text-[104px] lg:text-[128px]">
-          The Bulk-Week
-          <br />
-          <span className="text-primary">Prepaid Program.</span>
+          QB <span className="text-primary">Academy.</span>
         </h1>
         <p className="mt-7 max-w-[640px] text-base leading-relaxed text-white/80 md:text-lg">
-          5-week, 10-week, and extended training blocks with QB Elite
-          coaches — paired by region so you&rsquo;re always working with the
-          right coach for where you live.
+          In-person training with QB Elite coaches. Come for one session or
+          commit to a full program, and work with the right coach for where
+          you live.
         </p>
         <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <Link href="#programs">
@@ -106,49 +104,49 @@ type Program = {
 
 const PROGRAMS: Program[] = [
   {
-    id: "5-week",
-    eyebrow: "Starter Block",
-    title: "5-Week",
-    weeks: "5 sessions",
+    id: "single",
+    eyebrow: "Pay Each Time",
+    title: "One At A Time",
+    weeks: "1 session",
     description:
-      "A focused block to lock in mechanics and put the QB Elite system to work between camps.",
+      "Book a session when you need one. A good place to start, or to tune up before a big week.",
     includes: [
-      "5 weekly 1:1 or small-group sessions",
+      "1:1 or small-group session",
+      "Pay per session",
+      "No commitment",
+    ],
+    cta: "Find Your Coach",
+  },
+  {
+    id: "6-week",
+    eyebrow: "Training Program",
+    title: "6-Week",
+    weeks: "6 sessions",
+    description:
+      "Six weeks of steady work to lock in your mechanics and build habits that hold up on Friday night.",
+    includes: [
+      "6 weekly 1:1 or small-group sessions",
       "Video review after every session",
       "Direct text access to your coach",
     ],
-    cta: "Start The Block",
-  },
-  {
-    id: "10-week",
-    eyebrow: "Most Popular",
-    title: "10-Week",
-    weeks: "10 sessions",
-    description:
-      "The full season block. Mechanics + film study + football IQ + leadership cues, week over week.",
-    includes: [
-      "10 weekly 1:1 or small-group sessions",
-      "Full game-film breakdown",
-      "Direct text access to your coach",
-      "Mid-block progress report",
-    ],
-    cta: "Start The Block",
+    cta: "Find Your Coach",
     featured: true,
   },
   {
-    id: "extended",
-    eyebrow: "Year-Round",
-    title: "Extended",
-    weeks: "20+ sessions",
+    id: "10-plus",
+    eyebrow: "Training Program",
+    title: "10+ Weeks",
+    weeks: "10+ sessions",
     description:
-      "Full-year development for athletes building toward the next level. Talk to a coach to scope your block.",
+      "Long-term development. Mechanics, film study, football IQ, and leadership, week over week.",
     includes: [
-      "20+ weekly sessions across the year",
-      "Off-season + in-season programming",
-      "Recruiting film support",
-      "Priority camp + huddle access",
+      "10 or more weekly 1:1 or small-group sessions",
+      "Full game-film breakdown",
+      "Direct text access to your coach",
+      "Mid-program progress report",
+      "Off-season and in-season training",
     ],
-    cta: "Talk To A Coach",
+    cta: "Find Your Coach",
   },
 ];
 
@@ -162,23 +160,23 @@ function ProgramsSection() {
         <SectionHeader
           surface="light"
           number="01"
-          eyebrow="Programs"
+          eyebrow="Training Programs"
           title={
             <>
-              Pick Your <span className="text-primary">Block.</span>
+              Train <span className="text-primary">Your Way.</span>
             </>
           }
-          subhead="Every program is prepaid up front — pay once, lock in your dates, and show up to train. No per-session billing, no surprise charges."
+          subhead="Train one session at a time, or pick a program and build on it every week."
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {PROGRAMS.map((p) => (
             <ProgramCard key={p.id} program={p} />
           ))}
         </div>
 
         <p className="mt-10 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/55">
-          Pricing per region. Talk to a coach for your block quote.
+          Pricing depends on your area. Ask your coach for a quote.
         </p>
       </div>
     </section>
@@ -235,7 +233,7 @@ function ProgramCard({ program }: { program: Program }) {
         {program.description}
       </p>
 
-      <ul className="mt-7 space-y-2.5">
+      <ul className="mt-7 flex-1 space-y-2.5">
         {program.includes.map((item) => (
           <li
             key={item}
@@ -285,16 +283,16 @@ type CoachPath = {
 const COACH_PATHS: CoachPath[] = [
   {
     id: "south",
-    region: "Utah County · Juab County",
+    region: "Southern Salt Lake County · Utah County · Juab County",
     coach: "Coach Smith",
     description:
-      "Train with Dustin Smith — QB Elite owner and head coach — in the Utah County / Juab County region.",
+      "Train with Dustin Smith, QB Elite owner and head coach.",
     cta: "Message Coach Smith",
-    href: "/preview#contact",
+    href: "#schedule",
   },
   {
     id: "north",
-    region: "North Of Utah County · Utah",
+    region: "Northern Salt Lake County · Davis County · Weber County And North",
     coach: "Coach Miller",
     description:
       "Train with Justin Miller. Direct scheduling — pick a time and confirm in a couple of clicks.",
@@ -303,12 +301,12 @@ const COACH_PATHS: CoachPath[] = [
   },
   {
     id: "out-of-state",
-    region: "Idaho · Nevada · Colorado · Arizona · Wyoming · Other",
+    region: "Anywhere Else",
     coach: "Coach Smith + Coach Miller",
     description:
-      "Out-of-state? Send a message and we&rsquo;ll loop in the right coach for your region.",
+      "Live somewhere else, in Utah or out of state? Send us a message and we’ll connect you with the right coach.",
     cta: "Message Our Coaches",
-    href: "/preview#contact",
+    href: "#schedule",
   },
 ];
 
@@ -337,7 +335,7 @@ function FindYourCoach() {
           subhead="QB Elite assigns you a coach based on where you live so you're working with someone close enough to train in person, week over week."
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {COACH_PATHS.map((p) => (
             <CoachPathCard key={p.id} path={p} />
           ))}
@@ -388,10 +386,10 @@ function CoachPathCard({ path }: { path: CoachPath }) {
 
 const PILLARS = [
   {
-    icon: Dumbbell,
+    icon: FootballIcon,
     title: "Mechanics",
     description:
-      "Footwork, throwing motion, base, and finish — drilled in every session and stamped into your film library.",
+      "Footwork, throwing motion, base, and finish — drilled in every session until they hold up under pressure.",
   },
   {
     icon: BookOpen,
@@ -438,7 +436,10 @@ function WhyDifferent() {
               className="flex flex-col border border-brand-navy/12 bg-white p-7 shadow-[0_4px_20px_rgba(0,41,71,0.05)]"
             >
               <div className="flex h-12 w-12 items-center justify-center bg-primary text-white">
-                <p.icon className="h-6 w-6" strokeWidth={1.75} />
+                <p.icon
+                  className={p.icon === FootballIcon ? "h-8 w-8" : "h-6 w-6"}
+                  strokeWidth={1.75}
+                />
               </div>
               <h3 className="mt-6 font-display text-[26px] uppercase leading-tight tracking-tight text-brand-navy">
                 {p.title}
@@ -454,43 +455,27 @@ function WhyDifferent() {
   );
 }
 
-/* ─────────────────────────── 04 FINAL CTA ─────────────────────────── */
+/* ─────────────────────────── 04 SCHEDULE ─────────────────────────── */
 
-function FinalCta() {
+function ScheduleSection() {
   return (
-    <section className="relative overflow-hidden bg-brand-navyDeep px-5 py-24 md:px-10 md:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-1/4 h-[420px] w-[420px] rounded-full bg-primary/20 blur-[140px]"
-      />
-      <div className="relative mx-auto flex w-full max-w-[1100px] flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary">
-            Ready To Get To Work?
-          </p>
-          <h2 className="mt-3 font-display text-[40px] uppercase leading-[1.02] tracking-tight text-white md:text-[64px]">
-            Lock In <span className="text-primary">Your Block.</span>
-          </h2>
-          <p className="mt-5 max-w-[520px] text-base leading-relaxed text-white/75 md:text-lg">
-            Pick your program above, get paired with your coach, and start
-            training next week.
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-3">
-          <Trophy
-            className="hidden h-10 w-10 text-primary md:block"
-            strokeWidth={1.5}
-          />
-          <Link href="#find-your-coach">
-            <Button
-              size="lg"
-              className="h-14 rounded-none bg-primary px-8 text-[13px] font-extrabold uppercase tracking-[0.16em] text-white shadow-[0_18px_40px_rgba(182,32,37,0.55)] hover:bg-primary/90"
-            >
-              Find Your Coach
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
+    <section
+      id="schedule"
+      className="relative scroll-mt-16 overflow-hidden bg-brand-navyDeep px-5 py-24 md:px-10 md:py-32"
+    >
+      <div className="relative mx-auto grid w-full max-w-[1320px] gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-20">
+        <SectionHeader
+          number="04"
+          eyebrow="Schedule"
+          title={
+            <>
+              Ready To Schedule{" "}
+              <span className="text-primary">Your Session?</span>
+            </>
+          }
+          subhead="Tell us where you live and which program you're interested in. We'll get you set up with your coach."
+        />
+        <ContactForm />
       </div>
     </section>
   );
