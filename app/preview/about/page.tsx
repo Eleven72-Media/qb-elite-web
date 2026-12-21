@@ -537,7 +537,7 @@ function FinalCta() {
           </h2>
           <p className="mt-5 max-w-[520px] text-base leading-relaxed text-white/75 md:text-lg">
             Three paths in: weekly Academy training, a one-day camp, or
-            the QB Elite app. Pick what fits and get to work.
+            our training videos. Pick what fits and get to work.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">

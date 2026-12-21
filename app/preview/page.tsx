@@ -6,7 +6,7 @@ import {
   Dumbbell,
   Facebook,
   Instagram,
-  Smartphone,
+  MonitorPlay,
   Star,
   Target,
   Youtube,
@@ -26,7 +26,7 @@ import { ContactForm } from "./contact-form";
 export const metadata = {
   title: "QB Elite — Become Elite",
   description:
-    "Quarterback training that turns developing players into elite competitors. Camps, 1:1 training, and the QB Elite app — built by QBs, for QBs.",
+    "Quarterback training that turns developing players into elite competitors. Camps, 1:1 training, and training videos — built by QBs, for QBs.",
 };
 
 /**
@@ -39,7 +39,7 @@ export const metadata = {
  *
  * Structure mirrors the Sun Jun 7 flow chart:
  *   00 hero / intro video
- *   01 three pillars (camps · training · app)
+ *   01 three pillars (camps · training · videos)
  *   02 pedigree (coaches + alumni teams)
  *   03 by the numbers
  *   04 testimonials
@@ -228,14 +228,14 @@ const PILLARS = [
     icon: Dumbbell,
   },
   {
-    id: "app",
+    id: "videos",
     eyebrow: "Online Training",
-    title: "QB Elite App",
+    title: "Training Videos",
     description:
-      "Training on the go — nonstop improvement even when you're away from coaches. Daily workouts, film breakdowns, meal plans, and live Huddles on iPhone, Android, and web.",
-    cta: "Access The App",
-    href: "/preview/app",
-    icon: Smartphone,
+      "Skill work you can take anywhere. Video packages on mechanics and drills, mastering offenses, and dissecting defenses. Pay once and train on your own time.",
+    cta: "See The Videos",
+    href: "/preview/videos",
+    icon: MonitorPlay,
   },
 ] as const;
 

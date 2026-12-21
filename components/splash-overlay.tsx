@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -15,6 +16,8 @@ import { useEffect, useRef, useState } from "react";
  * Holds at minimum 1.6s so a fast network doesn't flash it, hard
  * ceiling of 3s in case autoplay is blocked, fades over 350ms, and
  * only fires once per session (sessionStorage-gated).
+ *
+ * Turned off on the marketing site (/preview/*) for now, Dec 2026.
  */
 const VIDEO_SRC = "/hero-qbapp.mp4";
 const MIN_HOLD_MS = 5000;
@@ -22,13 +25,15 @@ const MAX_HOLD_MS = 6500;
 const FADE_MS = 350;
 
 export function SplashOverlay() {
+  const pathname = usePathname();
+  const isMarketing = pathname?.startsWith("/preview") ?? false;
   const [shown, setShown] = useState(false);
   const [fading, setFading] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const startedAtRef = useRef<number>(0);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || isMarketing) return;
     if (window.sessionStorage.getItem("qbe-splash-shown") === "1") return;
     window.sessionStorage.setItem("qbe-splash-shown", "1");
     setShown(true);
@@ -56,7 +61,7 @@ export function SplashOverlay() {
     });
   }, [shown]);
 
-  if (!shown) return null;
+  if (!shown || isMarketing) return null;
 
   return (
     <div

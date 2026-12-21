@@ -39,7 +39,7 @@ export function Footer() {
           links={[
             { label: "QB Academy", href: "/preview/qb-academy" },
             { label: "Camps", href: "/preview/camps" },
-            { label: "QB Elite App", href: "/preview/app" },
+            { label: "Training Videos", href: "/preview/videos" },
             { label: "Store", href: "/preview/store" },
           ]}
         />

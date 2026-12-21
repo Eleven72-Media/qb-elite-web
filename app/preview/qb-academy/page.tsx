@@ -115,7 +115,6 @@ const PROGRAMS: Program[] = [
     includes: [
       "5 weekly 1:1 or small-group sessions",
       "Video review after every session",
-      "QB Elite app — daily plan + film library",
       "Direct text access to your coach",
     ],
     cta: "Start The Block",
@@ -130,7 +129,6 @@ const PROGRAMS: Program[] = [
     includes: [
       "10 weekly 1:1 or small-group sessions",
       "Full game-film breakdown",
-      "QB Elite app — daily plan + film library",
       "Direct text access to your coach",
       "Mid-block progress report",
     ],
