@@ -3,19 +3,15 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 
+import { MobileMenu } from "./mobile-menu";
+import { NAV_LINKS } from "./nav-links";
+
 /**
  * Top-level marketing site nav. Sticky/fixed so it follows the user
  * down the page. Each item links to its own sub-page under /preview
- * (matching Justin's brief: no dropdowns, single click → page).
+ * (matching Justin's brief: no dropdowns, single click → page). Below
+ * `lg` the links move into MobileMenu.
  */
-const NAV_LINKS: { label: string; href: string }[] = [
-  { label: "QB Academy", href: "/preview/qb-academy" },
-  { label: "Camps", href: "/preview/camps" },
-  { label: "Videos", href: "/preview/videos" },
-  { label: "Store", href: "/preview/store" },
-  { label: "About Us", href: "/preview/about" },
-];
-
 export function FloatingNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-navyDeep/85 backdrop-blur-md">
@@ -47,21 +43,17 @@ export function FloatingNav() {
           ))}
         </nav>
 
-        <Link href="/preview#contact" className="hidden sm:inline-flex">
-          <Button
-            size="sm"
-            className="h-10 rounded-none bg-primary px-5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-md hover:bg-primary/90"
-          >
-            Train With Us
-          </Button>
-        </Link>
-
-        <Link
-          href="/preview#contact"
-          className="inline-flex items-center gap-1 bg-primary px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white sm:hidden"
-        >
-          Menu
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/preview#contact" className="hidden sm:inline-flex">
+            <Button
+              size="sm"
+              className="h-11 rounded-none bg-primary px-5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-md hover:bg-primary/90 lg:h-10"
+            >
+              Train With Us
+            </Button>
+          </Link>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );
