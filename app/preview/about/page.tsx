@@ -54,8 +54,9 @@ function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] w-full items-end overflow-hidden bg-brand-navy md:min-h-[640px]">
       <PhotoBackdrop
-        src="/photos/coach-smith.webp"
-        position="object-[66%_center] md:object-[center_35%]"
+        src="/photos/coaches.webp"
+        mobileSrc="/photos/coaches-mobile.webp"
+        position="object-[96%_0%]"
         priority
       />
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pb-16 pt-40 md:px-10 md:pb-24 md:pt-48">

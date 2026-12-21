@@ -8,23 +8,36 @@ import Image from "next/image";
  */
 export function PhotoBackdrop({
   src,
+  mobileSrc,
   position = "object-center",
   priority = false,
 }: {
   src: string;
+  /** Optional tall crop shown below `md`, when the wide photo would cut people off. */
+  mobileSrc?: string;
   /** Tailwind object-position classes; set per photo so faces stay in frame. */
   position?: string;
   priority?: boolean;
 }) {
   return (
     <>
+      {mobileSrc && (
+        <Image
+          src={mobileSrc}
+          alt=""
+          fill
+          priority={priority}
+          sizes="(max-width: 767px) 100vw, 1px"
+          className="object-cover object-top md:hidden"
+        />
+      )}
       <Image
         src={src}
         alt=""
         fill
         priority={priority}
         sizes="100vw"
-        className={`object-cover ${position}`}
+        className={`object-cover ${position} ${mobileSrc ? "hidden md:block" : ""}`}
       />
       <div
         aria-hidden
