@@ -115,11 +115,14 @@ function Hero() {
               1,000+
             </span>
             <span className="text-[11px] font-extrabold uppercase leading-tight tracking-[0.18em] text-white/85 md:text-[12px]">
-              Quarterbacks
+              QBs Trained, From
               <br />
-              Trained
+              First Snap To The NFL
             </span>
           </div>
+          <p className="mt-4 font-display text-[22px] uppercase leading-none tracking-[0.04em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] md:text-[28px]">
+            Creating Elite QBs For 20+ Years.
+          </p>
 
           <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <Link href="#contact">
