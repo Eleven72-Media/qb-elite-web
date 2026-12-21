@@ -112,12 +112,12 @@ function Hero() {
           {/* Hero stat — single most impressive number, per Justin's brief */}
           <div className="mt-8 flex items-center gap-5">
             <span className="text-[44px] font-black leading-none tracking-tight text-primary drop-shadow-[0_4px_20px_rgba(182,32,37,0.6)] md:text-[56px]">
-              20+
+              1,000+
             </span>
             <span className="text-[11px] font-extrabold uppercase leading-tight tracking-[0.18em] text-white/85 md:text-[12px]">
-              Years Of Creating
+              Quarterbacks
               <br />
-              Elite QBs
+              Trained
             </span>
           </div>
 
