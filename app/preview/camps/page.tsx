@@ -4,9 +4,9 @@ import {
   CalendarDays,
   ClipboardCheck,
   Clock,
-  Flame,
   MapPin,
   Repeat,
+  Ticket,
   TrendingUp,
   Trophy,
   Users,
@@ -20,6 +20,9 @@ import {
 } from "@/components/marketing/section-header";
 import { Button } from "@/components/ui/button";
 
+/** Rebuild hourly so past camps drop off without a deploy. */
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Camps — Upcoming QB Elite Camps | QB Elite",
   description:
@@ -27,15 +30,8 @@ export const metadata = {
 };
 
 /**
- * /preview/camps — Camps Tab. Per Justin's brief: push the camps,
- * always show MULTIPLE camps per day (single-camp days "look
- * unprofessional"). Page mirrors the flow chart's Camps Tab branch —
- * hero → structure → date-grouped schedule (multi-camp days) →
- * why-camp pitch → CTA.
- *
- * Camp data is placeholder until Justin sends real dates. Each entry
- * stays self-contained so we can swap a static array for a Supabase
- * query later without restructuring the UI.
+ * /preview/camps: hero → what to expect → real camp schedule (registration
+ * happens on qbelite.com) → why a QB Elite camp → request a camp.
  */
 export default function CampsPage() {
   return (
@@ -61,10 +57,12 @@ function Hero() {
             QB Elite Camps
           </span>
         </div>
-        <h1 className="mt-6 font-display text-[56px] uppercase leading-[0.92] tracking-tight text-white md:text-[104px] lg:text-[128px]">
+        <h1 className="mt-6 font-display text-[56px] uppercase leading-none tracking-tight text-white md:text-[96px] lg:text-[116px]">
           Where The Next
           <br />
-          <span className="text-primary">QBs Get Reps.</span>
+          Elite QBs
+          <br />
+          <span className="text-primary">Learn &amp; Compete.</span>
         </h1>
         <p className="mt-7 max-w-[640px] text-base leading-relaxed text-white/80 md:text-lg">
           Lots of reps. Elite coaching. Our camps teach quarterbacks the
@@ -172,156 +170,85 @@ function CampStructure() {
 
 /* ──────────────────────────── 02 SCHEDULE ──────────────────────────── */
 
-type Camp = {
-  id: string;
-  title: string;
-  location: string;
-  region: string;
+/**
+ * Real camps, copied from qbelite.com/camps on 2026-12-21. Registration and
+ * live spot counts stay on qbelite.com, so only mark a position sold out
+ * here when it shows sold out there.
+ */
+type Session = {
+  name: string;
+  grades: string;
   time: string;
-  ageGroup: string;
-  price: string;
-  description: string;
-  spotsLeft?: number;
+  soldOut?: string;
+  note?: string;
 };
 
-type CampDay = {
+type Camp = {
+  id: string;
+  /** YYYY-MM-DD. A camp drops off the page the day after it runs. */
   date: string;
   weekday: string;
   monthDay: string;
-  camps: Camp[];
+  title: string;
+  registerUrl: string;
+  sessions: Session[];
 };
 
-/**
- * Placeholder camp schedule — replace with real dates from Justin.
- * Every day MUST carry at least 2 camps per the brief (single-camp
- * days "look unprofessional"). When backed by Supabase, sort upcoming
- * dates ascending and hide any day with zero published camps rather
- * than ship a single-camp day.
- */
-const CAMP_SCHEDULE: CampDay[] = [
+const CAMP_LOCATION = {
+  name: "Sports City",
+  address: "757 W 11400 S, Draper, UT",
+};
+
+const YOUTH: Session = {
+  name: "Session 1",
+  grades: "5th–7th Grade",
+  time: "9:00 – 10:45 AM",
+};
+const OLDER: Session = {
+  name: "Session 2",
+  grades: "8th–12th Grade",
+  time: "11:00 AM – 1:00 PM",
+};
+
+const CAMPS: Camp[] = [
   {
-    date: "2026-07-11",
-    weekday: "Saturday",
-    monthDay: "July 11",
-    camps: [
-      {
-        id: "provo-jul11-ms",
-        title: "Provo · Middle School",
-        location: "Provo High School",
-        region: "Provo, UT",
-        time: "9:00 AM – 12:00 PM",
-        ageGroup: "Grades 6–8",
-        price: "$149",
-        description:
-          "Mechanics-first morning camp for middle school QBs. Footwork, drop steps, basic protections.",
-        spotsLeft: 8,
-      },
-      {
-        id: "provo-jul11-hs",
-        title: "Provo · High School",
-        location: "Provo High School",
-        region: "Provo, UT",
-        time: "1:30 PM – 5:30 PM",
-        ageGroup: "Grades 9–12",
-        price: "$199",
-        description:
-          "Full mechanics + competition format for high school QBs. Coverage recognition added.",
-        spotsLeft: 4,
-      },
+    id: "christmas-2026",
+    date: "2026-12-30",
+    weekday: "Wednesday",
+    monthDay: "December 30",
+    title: "Christmas Break Camp",
+    registerUrl: "https://qbelite.com/camps/2026-christmas-break/",
+    sessions: [
+      { ...YOUTH, note: "QB spots almost gone" },
+      { ...OLDER, soldOut: "QB spots sold out. WR, RB, and OL still open." },
     ],
   },
   {
-    date: "2026-07-18",
-    weekday: "Saturday",
-    monthDay: "July 18",
-    camps: [
-      {
-        id: "slc-jul18",
-        title: "Salt Lake City",
-        location: "TBD Field House",
-        region: "Salt Lake City, UT",
-        time: "9:00 AM – 1:00 PM",
-        ageGroup: "Grades 6–12",
-        price: "$179",
-        description:
-          "Cross-age camp split into MS and HS groups on the same field.",
-      },
-      {
-        id: "lasvegas-jul18",
-        title: "Las Vegas",
-        location: "TBD Sports Park",
-        region: "Las Vegas, NV",
-        time: "9:00 AM – 1:00 PM",
-        ageGroup: "Grades 9–12",
-        price: "$199",
-        description:
-          "High school camp for Nevada and Arizona athletes. Limited road-camp spots.",
-        spotsLeft: 6,
-      },
-    ],
+    id: "mlk-2027",
+    date: "2027-01-18",
+    weekday: "Monday",
+    monthDay: "January 18",
+    title: "MLK Day Camp",
+    registerUrl: "https://qbelite.com/camps/2027-mlk-day/",
+    sessions: [YOUTH, OLDER],
   },
   {
-    date: "2026-07-25",
-    weekday: "Saturday",
-    monthDay: "July 25",
-    camps: [
-      {
-        id: "boise-jul25",
-        title: "Boise",
-        location: "TBD High School",
-        region: "Boise, ID",
-        time: "9:00 AM – 1:00 PM",
-        ageGroup: "Grades 6–12",
-        price: "$179",
-        description:
-          "Idaho regional camp. Mechanics, competition, film walk-through.",
-      },
-      {
-        id: "stgeorge-jul25",
-        title: "St. George",
-        location: "TBD High School",
-        region: "St. George, UT",
-        time: "9:00 AM – 1:00 PM",
-        ageGroup: "Grades 6–12",
-        price: "$179",
-        description:
-          "Southern Utah regional camp run by the QB Elite road staff.",
-      },
-    ],
-  },
-  {
-    date: "2026-08-08",
-    weekday: "Saturday",
-    monthDay: "August 8",
-    camps: [
-      {
-        id: "phoenix-aug8",
-        title: "Phoenix",
-        location: "TBD Sports Complex",
-        region: "Phoenix, AZ",
-        time: "8:00 AM – 12:00 PM",
-        ageGroup: "Grades 9–12",
-        price: "$199",
-        description:
-          "Arizona regional camp. Early start to beat the heat — bring water.",
-        spotsLeft: 12,
-      },
-      {
-        id: "denver-aug8",
-        title: "Denver",
-        location: "TBD Field House",
-        region: "Denver, CO",
-        time: "9:00 AM – 1:00 PM",
-        ageGroup: "Grades 6–12",
-        price: "$199",
-        description:
-          "Colorado regional. Full QB Elite mechanics curriculum + competition.",
-      },
-    ],
+    id: "presidents-2027",
+    date: "2027-02-15",
+    weekday: "Monday",
+    monthDay: "February 15",
+    title: "Presidents Day Camp",
+    registerUrl: "https://qbelite.com/camps/2027-presidents-day-camp/",
+    sessions: [YOUTH, OLDER],
   },
 ];
 
 function UpcomingCamps() {
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "America/Denver",
+  });
+  const camps = CAMPS.filter((c) => c.date >= today);
+
   return (
     <section
       id="schedule"
@@ -341,99 +268,110 @@ function UpcomingCamps() {
               Pick Your <span className="text-primary">Date.</span>
             </>
           }
-          subhead="We run multiple camps every year. Find the one that works for you and secure your spot."
+          subhead="For quarterbacks, receivers, running backs, and linemen. Pick your date, then your session and position."
         />
 
-        <div className="mt-14 space-y-12">
-          {CAMP_SCHEDULE.map((day) => (
-            <CampDayBlock key={day.date} day={day} />
-          ))}
-        </div>
+        {camps.length === 0 ? (
+          <p className="mt-14 border border-brand-navy/12 bg-white p-8 text-base text-foreground/70">
+            New camp dates are coming soon.
+          </p>
+        ) : (
+          <>
+            <div className="mt-14 space-y-14">
+              {camps.map((camp) => (
+                <CampBlock key={camp.id} camp={camp} />
+              ))}
+            </div>
+            <div className="mt-14 border-l-4 border-primary bg-white p-7 md:p-8">
+              <h3 className="font-display text-[26px] uppercase leading-tight tracking-tight text-brand-navy">
+                Before You Come
+              </h3>
+              <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-foreground/75">
+                Camps are indoors, so wear athletic shoes and leave the cleats
+                at home. Bring your own water. Quarterbacks, bring your own
+                football, and bring a receiver or lineman to sign up with you if
+                you can.
+              </p>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
 }
 
-function CampDayBlock({ day }: { day: CampDay }) {
+function CampBlock({ camp }: { camp: Camp }) {
   return (
     <div>
       <div className="flex items-center gap-4">
-        <CalendarDays className="h-5 w-5 text-primary" strokeWidth={2} />
-        <p className="font-display text-[28px] uppercase tracking-tight text-brand-navy md:text-[32px]">
-          {day.weekday}
-          <span className="text-brand-navy/55"> · </span>
-          {day.monthDay}
+        <CalendarDays className="h-5 w-5 shrink-0 text-primary" strokeWidth={2} />
+        <p className="font-display text-[28px] uppercase leading-tight tracking-tight text-brand-navy md:text-[36px]">
+          {camp.title}
         </p>
-        <span className="ml-2 inline-flex items-center rounded-full bg-primary/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-primary">
-          {day.camps.length} Camps
-        </span>
-        <span className="h-px flex-1 bg-brand-navy/12" />
+        <span className="hidden h-px flex-1 bg-brand-navy/12 md:block" />
       </div>
+      <p className="mt-2 text-[15px] font-semibold text-brand-navy/80 md:text-base">
+        {camp.weekday}, {camp.monthDay}
+      </p>
 
       <div className="mt-6 grid gap-5 md:grid-cols-2">
-        {day.camps.map((camp) => (
-          <CampCard key={camp.id} camp={camp} />
+        {camp.sessions.map((session) => (
+          <SessionCard key={session.name} camp={camp} session={session} />
         ))}
       </div>
     </div>
   );
 }
 
-function CampCard({ camp }: { camp: Camp }) {
+function SessionCard({ camp, session }: { camp: Camp; session: Session }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden border border-brand-navy/12 bg-white p-7 shadow-[0_4px_20px_rgba(0,41,71,0.05)] transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_18px_40px_rgba(0,41,71,0.10)]">
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100"
-      />
-
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="font-display text-[28px] uppercase leading-tight tracking-tight text-brand-navy md:text-[32px]">
-          {camp.title}
-        </h3>
-        <div className="shrink-0 text-right">
-          <p className="font-display text-[28px] uppercase leading-none tracking-tight text-primary md:text-[32px]">
-            {camp.price}
-          </p>
-        </div>
-      </div>
-
-      <p className="mt-4 text-[14px] leading-relaxed text-foreground/70">
-        {camp.description}
+    <article className="flex flex-col border border-brand-navy/12 bg-white p-7 shadow-[0_4px_20px_rgba(0,41,71,0.05)]">
+      <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">
+        {session.name}
       </p>
+      <h3 className="mt-2 font-display text-[32px] uppercase leading-tight tracking-tight text-brand-navy md:text-[38px]">
+        {session.grades}
+      </h3>
+      {(session.soldOut ?? session.note) && (
+        <p
+          className={`mt-3 self-start px-3 py-1.5 text-[13px] font-bold leading-snug ${
+            session.soldOut
+              ? "bg-primary text-white"
+              : "bg-primary/10 text-primary"
+          }`}
+        >
+          {session.soldOut ?? session.note}
+        </p>
+      )}
 
-      <dl className="mt-6 grid grid-cols-2 gap-y-3 border-y border-brand-navy/10 py-5 text-[12px]">
-        <CampMeta icon={MapPin} label="Location">
-          {camp.location}
-          <span className="block text-foreground/55">{camp.region}</span>
-        </CampMeta>
+      <dl className="mb-6 mt-6 grid gap-5 border-y border-brand-navy/10 py-5 sm:grid-cols-2">
         <CampMeta icon={Clock} label="Time">
-          {camp.time}
+          {session.time}
         </CampMeta>
-        <CampMeta icon={Users} label="Ages">
-          {camp.ageGroup}
+        <CampMeta icon={MapPin} label="Location">
+          {CAMP_LOCATION.name}
+          <span className="block font-normal text-foreground/70">
+            {CAMP_LOCATION.address}
+          </span>
         </CampMeta>
-        <CampMeta icon={Flame} label="Spots">
-          {camp.spotsLeft === undefined
-            ? "Open"
-            : camp.spotsLeft === 0
-              ? "Sold Out"
-              : `${camp.spotsLeft} left`}
+        <CampMeta icon={Ticket} label="Quarterbacks">
+          $95
+        </CampMeta>
+        <CampMeta icon={Ticket} label="WR, RB & OL">
+          $60
         </CampMeta>
       </dl>
 
-      <div className="mt-6 flex items-center justify-between">
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-navy">
-          Secure Your Spot
-        </span>
-        <Link
-          href="/preview#contact"
-          aria-label={`Register for ${camp.title}`}
-          className="flex h-10 w-10 items-center justify-center bg-primary text-white transition-transform group-hover:scale-105"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
+      <a
+        href={`${camp.registerUrl}#tribe-tickets__tickets-form`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Register for ${camp.title}, ${session.grades}`}
+        className="mt-auto flex h-12 w-full items-center justify-center gap-2 bg-primary text-[12px] font-extrabold uppercase tracking-[0.16em] text-white transition-colors hover:bg-primary/90"
+      >
+        Register
+        <ArrowUpRight className="h-4 w-4" />
+      </a>
     </article>
   );
 }
@@ -451,12 +389,12 @@ function CampMeta({
     <div className="flex items-start gap-3">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
       <div>
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-foreground/55">
+        <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-foreground/65">
           {label}
-        </p>
-        <p className="mt-0.5 text-[13px] font-semibold text-brand-navy">
+        </dt>
+        <dd className="mt-0.5 text-[15px] font-semibold text-brand-navy">
           {children}
-        </p>
+        </dd>
       </div>
     </div>
   );
