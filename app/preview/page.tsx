@@ -475,6 +475,13 @@ function PedigreeSection() {
 
 /* ──────────── Our Philosophy (sub-block within Pedigree section) ──────────── */
 
+/** The three things every throw comes down to (per McKenzie, Dec 2026). */
+const PHILOSOPHY_KEYS = [
+  { title: "Decision-Making", line: "Know where the ball goes." },
+  { title: "Timing", line: "Get it out on time." },
+  { title: "Accuracy", line: "Put it on the spot." },
+];
+
 const PHILOSOPHY_PILLARS = [
   {
     icon: Target,
@@ -508,10 +515,29 @@ function PhilosophyBlock() {
             <span className="text-primary">On-Time, Consistent Throws.</span>
           </>
         }
-        subhead="Every drill, every rep, every film clip at QB Elite is built around one outcome: getting the ball out on time, to the right spot, on every snap. We get there through three pillars."
+        subhead="Every drill, every rep, every film clip at QB Elite is built around one outcome: getting the ball out on time, to the right spot, on every snap. It comes down to three things."
       />
 
-      <div className="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
+      <ol className="mt-12 grid border-y border-white/15 md:grid-cols-3">
+        {PHILOSOPHY_KEYS.map((k) => (
+          <li
+            key={k.title}
+            className="border-b border-white/15 py-7 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:py-10 md:first:border-l-0 md:first:pl-0"
+          >
+            <p className="font-display text-[40px] uppercase leading-none tracking-tight text-white lg:text-[52px]">
+              {k.title}
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/75">
+              {k.line}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <p className="mt-14 text-[11px] font-extrabold uppercase tracking-[0.24em] text-white/75">
+        How We Build It
+      </p>
+      <div className="mt-6 grid gap-4 md:grid-cols-3 md:gap-5">
         {PHILOSOPHY_PILLARS.map((p) => (
           <div
             key={p.title}
