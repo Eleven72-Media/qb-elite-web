@@ -366,7 +366,7 @@ function Alumni() {
               <span className="text-primary">Play Now.</span>
             </>
           }
-          subhead="1,000+ quarterbacks have trained at QB Elite over 20 years. They've gone on to play at every level — D1 starters, NFL roster guys, and the next generation working their way up."
+          subhead="1,000+ quarterbacks have trained at QB Elite over more than 20 years. They've gone on to play at every level — D1 starters, NFL roster guys, and the next generation working their way up."
         />
 
         <div className="mt-14 grid gap-12 md:grid-cols-[auto_1fr] md:gap-16">

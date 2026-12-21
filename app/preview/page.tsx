@@ -112,12 +112,12 @@ function Hero() {
           {/* Hero stat — single most impressive number, per Justin's brief */}
           <div className="mt-8 flex items-center gap-5">
             <span className="text-[44px] font-black leading-none tracking-tight text-primary drop-shadow-[0_4px_20px_rgba(182,32,37,0.6)] md:text-[56px]">
-              1,000+
+              20+
             </span>
             <span className="text-[11px] font-extrabold uppercase leading-tight tracking-[0.18em] text-white/85 md:text-[12px]">
-              Quarterbacks Trained
+              Years Of Creating
               <br />
-              Over 20 Years
+              Elite QBs
             </span>
           </div>
 
@@ -441,7 +441,7 @@ function PedigreeSection() {
               </Button>
             </Link>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/45">
-              1,000+ QBs · 20 Years
+              1,000+ QBs · 20+ Years
             </p>
           </div>
         </div>
@@ -583,9 +583,10 @@ function CoachCard({ coach, featured = false }: { coach: Coach; featured?: boole
 
 const STATS = [
   { value: "1,000+", label: "QBs Trained" },
-  { value: "20", label: "Years Coaching QBs" },
-  { value: "$12M+", label: "Scholarships Earned" },
-  { value: "85%", label: "Camp Retention" },
+  { value: "20+", label: "Years Creating Elite QBs" },
+  // Keep these two in sync with PEDIGREE_COLLEGES / PEDIGREE_PROS below.
+  { value: "17", label: "Alumni Colleges" },
+  { value: "20", label: "Coach + Alumni Pro Teams" },
 ];
 
 function ByTheNumbers() {
