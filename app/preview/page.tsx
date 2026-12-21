@@ -13,7 +13,6 @@ import {
   MonitorPlay,
   Star,
   Target,
-  Youtube,
   Zap,
 } from "lucide-react";
 import Image from "next/image";
@@ -970,13 +969,6 @@ const SOCIALS: SocialPlatform[] = [
     blurb: "Camp footage, athlete signing days, training cues.",
   },
   {
-    name: "YouTube",
-    handle: "@QBElite",
-    href: "https://www.youtube.com/@qbelite",
-    icon: Youtube,
-    blurb: "Full coach breakdowns, film studies, and highlight reels.",
-  },
-  {
     name: "Facebook",
     handle: "Quarterback Elite - QBE",
     href: "https://www.facebook.com/Quarterback-Elite-QBE-479004302112426/",
@@ -1021,7 +1013,7 @@ function SocialFollowSection() {
           subhead="Camp footage, signing-day moments, and coaching cues drop on our feeds every week."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
           {SOCIALS.map((s) => (
             <SocialCard key={s.name} platform={s} />
           ))}
