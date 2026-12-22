@@ -44,7 +44,7 @@ export function FloatingNav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/preview#contact" className="hidden sm:inline-flex">
+          <Link href="/preview#pillars" className="hidden sm:inline-flex">
             <Button
               size="sm"
               className="h-11 rounded-none bg-primary px-5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-md hover:bg-primary/90 lg:h-10"

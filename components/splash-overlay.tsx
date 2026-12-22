@@ -17,7 +17,9 @@ import { useEffect, useRef, useState } from "react";
  * ceiling of 3s in case autoplay is blocked, fades over 350ms, and
  * only fires once per session (sessionStorage-gated).
  *
- * Turned off on the marketing site (/preview/*) for now, Dec 2026.
+ * Only plays in the installed app (home-screen / standalone mode). In a
+ * normal browser tab, the marketing site and the download page, it never
+ * shows (Dec 2026).
  */
 const VIDEO_SRC = "/hero-qbapp.mp4";
 const MIN_HOLD_MS = 5000;
@@ -34,6 +36,10 @@ export function SplashOverlay() {
 
   useEffect(() => {
     if (typeof window === "undefined" || isMarketing) return;
+    const installed =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (!installed) return;
     if (window.sessionStorage.getItem("qbe-splash-shown") === "1") return;
     window.sessionStorage.setItem("qbe-splash-shown", "1");
     setShown(true);

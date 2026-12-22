@@ -235,7 +235,7 @@ function PillarsSection() {
   return (
     <section
       id="pillars"
-      className="relative bg-white px-5 py-24 text-foreground md:px-10 md:py-32"
+      className="relative scroll-mt-16 bg-white px-5 py-24 text-foreground md:px-10 md:py-32"
     >
       <div className="mx-auto w-full max-w-[1320px]">
         <SectionHeader

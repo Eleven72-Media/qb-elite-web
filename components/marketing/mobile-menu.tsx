@@ -90,7 +90,7 @@ export function MobileMenu() {
             );
           })}
           <Link
-            href="/preview#contact"
+            href="/preview#pillars"
             onClick={close}
             className="mt-8 flex h-14 items-center justify-center bg-primary text-[13px] font-extrabold uppercase tracking-[0.16em] text-white hover:bg-primary/90"
           >
