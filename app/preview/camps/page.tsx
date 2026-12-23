@@ -201,7 +201,7 @@ type Camp = {
 };
 
 const CAMP_LOCATION = {
-  name: "Sports City",
+  name: "Sport City",
   address: "757 W 11400 S, Draper, UT",
 };
 
