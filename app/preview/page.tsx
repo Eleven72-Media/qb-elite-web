@@ -500,11 +500,11 @@ function PhilosophyBlock() {
         eyebrow="Our Philosophy"
         title={
           <>
-            The Goal Is{" "}
-            <span className="text-primary">On-Time, Consistent Throws.</span>
+            Do The Work.{" "}
+            <span className="text-primary">Become Elite.</span>
           </>
         }
-        subhead="Every drill, every rep, every film clip at QB Elite is built around one outcome: getting the ball out on time, to the right spot, on every snap. It comes down to three things."
+        subhead="No hype, no shortcuts. We help every quarterback become their very best, as a player and as a leader. On the field, it comes down to three things."
       />
 
       <ol className="mt-12 grid border-y border-white/15 md:grid-cols-3">
