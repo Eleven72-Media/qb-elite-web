@@ -482,7 +482,7 @@ const PHILOSOPHY_PILLARS = [
     icon: Zap,
     title: "Athleticism",
     description:
-      "Strength, mobility, and explosiveness built specifically for the position. Extend plays with your feet, deliver from any platform, last all four quarters.",
+      "Strength, mobility, and explosiveness, coached specifically for the position. Learn how to thrive in the pocket, extend plays with your feet, and deliver from any platform.",
   },
   {
     icon: ClipboardList,
