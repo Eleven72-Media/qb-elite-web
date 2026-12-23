@@ -149,7 +149,7 @@ function OurStory() {
 
 /* ──────────────────────────── 02 COACHES ──────────────────────────── */
 
-type Coach = { name: string; role: string; photo: string };
+type Coach = { name: string; role: string; photo?: string };
 
 const COACHING_STAFF: Coach[] = [
   {
@@ -204,6 +204,10 @@ const GUEST_COACHES: Coach[] = [
     name: "Max Hall",
     role: "Former NFL QB · BYU All-Time Wins Leader",
     photo: "/coaches/max_hall.jpg",
+  },
+  {
+    name: "Jaren Hall",
+    role: "Former D1 & NFL QB",
   },
   {
     name: "Landon Taylor",
@@ -286,13 +290,25 @@ function CoachCard({
   return (
     <figure className="group relative overflow-hidden border border-white/10 bg-white/[0.03] transition-colors hover:border-primary/50">
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-navyDeep">
-        <Image
-          src={coach.photo}
-          alt={coach.name}
-          fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {coach.photo ? (
+          <Image
+            src={coach.photo}
+            alt={coach.name}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div
+            aria-hidden
+            className="absolute inset-0 flex items-center justify-center font-display text-[64px] uppercase text-white/15"
+          >
+            {coach.name
+              .split(" ")
+              .map((w) => w[0])
+              .join("")}
+          </div>
+        )}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/55 to-transparent"
