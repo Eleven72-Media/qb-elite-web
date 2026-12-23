@@ -476,7 +476,7 @@ const PHILOSOPHY_PILLARS = [
     icon: Target,
     title: "Simple & Repeatable Mechanics",
     description:
-      "Clean base, efficient drop, on-balance release. We teach a mechanical foundation a 3rd-grader and a college starter can both run — because the details matter even more as the speed of the game rises.",
+      "Clean base, efficient drop, on-balance release. We teach the mechanical foundation that a 3rd-grader and an NFL quarterback will both use every snap — because the details matter even more as the speed of the game rises.",
   },
   {
     icon: Zap,
