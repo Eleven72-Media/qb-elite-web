@@ -211,7 +211,8 @@ const GUEST_COACHES: Coach[] = [
     photo: "/coaches/jaren_hall.jpg",
   },
   { name: "Tyler Larsen", role: "10-Yr NFL O-Lineman", photo: "/coaches/tyler_larsen.jpg" },
-  { name: "Zac Erekson", role: "Snow College Head Football Coach", photo: "/coaches/zac_erekson.jpg" },
+  { name: "Zac Erekson", role: "College Head Coach", photo: "/coaches/zac_erekson.jpg" },
+  { name: "Paul Peterson", role: "Former D1 QB & D1 Head Coach", photo: "/coaches/paul_peterson.jpg" },
   {
     name: "Landon Taylor",
     role: "Utah Football Academy Co-Founder",
