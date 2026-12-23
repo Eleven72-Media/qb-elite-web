@@ -476,13 +476,13 @@ const PHILOSOPHY_PILLARS = [
     icon: Target,
     title: "Simple & Repeatable Mechanics",
     description:
-      "Clean base, efficient drop, on-balance release. We teach a mechanical foundation a 7th-grader and a college starter can both run — because the cues stay the same as the speed of the game rises.",
+      "Clean base, efficient drop, on-balance release. We teach a mechanical foundation a 3rd-grader and a college starter can both run — because the details matter even more as the speed of the game rises.",
   },
   {
     icon: Zap,
     title: "Athleticism",
     description:
-      "Strength, mobility, and explosiveness built specifically for the position. Weight Room programming is QB-first: extend plays with your feet, deliver from any platform, last all four quarters.",
+      "Strength, mobility, and explosiveness built specifically for the position. Extend plays with your feet, deliver from any platform, last all four quarters.",
   },
   {
     icon: ClipboardList,
