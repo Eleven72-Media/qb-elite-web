@@ -208,6 +208,7 @@ const GUEST_COACHES: Coach[] = [
   {
     name: "Jaren Hall",
     role: "Former D1 & NFL QB",
+    photo: "/coaches/jaren_hall.jpg",
   },
   {
     name: "Landon Taylor",
